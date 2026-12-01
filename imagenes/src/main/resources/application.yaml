@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: imagenes
+  datasource:
+    url: jdbc:mysql://localhost:3306/db_imagenes
+    username: root
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+server:
+  port: 8082
+jwt:
+  secret: ${JWT_SECRET}
+productos:
+  url: ${PRODUCTOS_URL:http://localhost:8081}
+app:
+  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}

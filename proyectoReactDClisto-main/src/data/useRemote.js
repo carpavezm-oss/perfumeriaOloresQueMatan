@@ -1,0 +1,2 @@
+import {useEffect,useState} from 'react';
+export function useRemote(loader){const [data,setData]=useState([]);const [error,setError]=useState('');const [loading,setLoading]=useState(true);useEffect(()=>{let alive=true;loader().then(v=>{if(alive)setData(v)}).catch(e=>{if(alive)setError(e.message)}).finally(()=>{if(alive)setLoading(false)});return()=>{alive=false};},[loader]);return {data,setData,error,loading};}

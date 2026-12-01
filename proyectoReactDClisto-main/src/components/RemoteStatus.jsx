@@ -1,0 +1,1 @@
+export default function RemoteStatus({states}) {const errors=states.map(s=>s.error).filter(Boolean);return <>{errors.map((e,i)=><div key={i} className="alert alert-danger">{e}</div>)}{states.some(s=>s.loading)&&<div className="alert alert-info">Cargando datos…</div>}</>;}

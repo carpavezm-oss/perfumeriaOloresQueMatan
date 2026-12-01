@@ -1,0 +1,102 @@
+name: oloresquematan
+
+x-java-environment: &java-environment
+  SPRING_DATASOURCE_USERNAME: root
+  DB_PASSWORD: ${DB_PASSWORD:-OqmDemoLocal2026}
+  JWT_SECRET: ${JWT_SECRET:-b3FtLXB1YmxpYy1kZW1vLWxvY2FsLW9ubHktbm90LXByb2R1Y3Rpb24tMjAyNg==}
+  FRONTEND_ORIGIN: http://localhost:5173
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-OqmDemoLocal2026}
+      MYSQL_ROOT_HOST: "%"
+    command: --max-allowed-packet=64M
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./respaldo.sql:/docker-entrypoint-initdb.d/respaldo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -uroot -e 'SELECT 1 FROM db_usuarios_productos.rol LIMIT 1; SELECT 1 FROM db_imagenes.imagen LIMIT 1; SELECT 1 FROM db_frontend.blog LIMIT 1; SELECT 1 FROM db_backend.boleta LIMIT 1' >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  usuarios-productos:
+    build:
+      context: ./usuarios-productos
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8081:8081"
+    environment:
+      <<: *java-environment
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/db_usuarios_productos
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  imagenes:
+    build:
+      context: ./imagenes
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8082:8082"
+    environment:
+      <<: *java-environment
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/db_imagenes
+      PRODUCTOS_URL: http://usuarios-productos:8081
+      BLOGS_URL: http://frontend:8083
+    depends_on:
+      mysql:
+        condition: service_healthy
+      usuarios-productos:
+        condition: service_started
+      frontend:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8083:8083"
+    environment:
+      <<: *java-environment
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/db_frontend
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8084:8084"
+    environment:
+      <<: *java-environment
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/db_backend
+      PRODUCTOS_URL: http://usuarios-productos:8081
+    depends_on:
+      mysql:
+        condition: service_healthy
+      usuarios-productos:
+        condition: service_started
+
+  react:
+    build:
+      context: ./proyectoReactDClisto-main
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - usuarios-productos
+      - imagenes
+      - frontend
+      - backend
+
+volumes:
+  mysql_data:
