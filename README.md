@@ -1,3 +1,6 @@
+integrantes: daniel delgado y carolina pavez
+
+
 Olores Que Matan es un proyecto Full Stack de una tienda online de perfumes, desarrollado con React, Spring Boot, MySQL y Docker.
 
 Las tecnologías utilizadas en el proyecto son Java 21, Spring Boot, React, MySQL, Spring Security, JWT, Swagger, Docker y Docker Compose.
