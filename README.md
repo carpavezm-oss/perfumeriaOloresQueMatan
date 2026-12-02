@@ -25,3 +25,28 @@ https://oqm-backend.onrender.com/swagger-ui/index.html
 
 Debido a que se utilizan los servicios gratuitos de Render, los microservicios pueden suspenderse por inactividad y tardar en iniciar nuevamente. Se recomienda abrir los cuatro Swagger antes de utilizar la aplicación.
 
+Credenciales de acceso al sistema
+
+El sistema cuenta con tres usuarios de prueba que permiten acceder a las diferentes funcionalidades según el rol asignado.
+
+Cliente
+
+Correo: cliente@oloresquematan.cl  
+Contraseña: Cliente2026
+
+El cliente puede visualizar productos, categorías y ofertas, agregar productos al carrito, realizar compras y consultar su historial de compras.
+
+Administrador
+
+Correo: admin.prueba@oloresquematan.cl  
+Contraseña: Admin2026
+
+El administrador tiene acceso completo al sistema y puede gestionar productos, categorías, usuarios, imágenes, blogs y consultar las compras realizadas.
+
+Vendedor
+
+Correo: vendedor@oloresquematan.cl  
+Contraseña: Vendedor2026
+
+El vendedor puede visualizar el listado y detalle de productos y las órdenes de compra, sin permisos para modificar o eliminar información.
+
